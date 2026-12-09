@@ -1,4 +1,5 @@
 import './style.css';
+import { setupMusic } from './music.js';
 import { wedding as w } from './config.js';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,6 +20,22 @@ const flourish = '<div class="flourish" aria-hidden="true"><span></span>✧<span
 const photo = (src, label, cls = '') => src
  ? `<div class="photo ${cls}"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy" /></div>`
  : `<div class="photo placeholder ${cls}" role="img" aria-label="Khung ${esc(label)}"><div class="placeholder-art"><span class="photo-monogram">H<span>&</span>N</span><span class="photo-rule"></span><span class="photo-label">${esc(label)}</span></div></div>`;
+function bankCard(recipient, label) {
+ const bank = w.gifts[recipient];
+ const name = w[recipient].name;
+ return `<article class="bank-card" aria-labelledby="${recipient}-bank-title">
+  <p class="script bank-role">${label}</p>
+  <h3 class="bank-person" id="${recipient}-bank-title">${esc(name)}</h3>
+  ${bank.qrImage
+   ? `<img class="qr-image" src="${esc(bank.qrImage)}" alt="Mã QR ngân hàng của ${esc(name)}" loading="lazy" />`
+   : `<div class="qr-placeholder" role="img" aria-label="Chưa có mã QR ngân hàng của ${esc(name)}">${icon('gift')}<span>QR ngân hàng</span><small>xxx</small></div>`}
+  <dl class="bank-details">
+   <div><dt>Ngân hàng</dt><dd>${esc(bank.bank)}</dd></div>
+   <div><dt>Chủ tài khoản</dt><dd>${esc(bank.accountName)}</dd></div>
+   <div><dt>Số tài khoản</dt><dd>${esc(bank.accountNumber)}</dd></div>
+  </dl>
+ </article>`;
+}
 const names = `${esc(w.groom.shortName)} <span>&</span> ${esc(w.bride.shortName)}`;
 const date = new Date(w.date);
 const day = new Intl.DateTimeFormat('vi-VN', {day: '2-digit', timeZone:'Asia/Ho_Chi_Minh'}).format(date);
@@ -42,12 +59,12 @@ document.querySelector('#app').innerHTML = `
 <section class="couple-section section-pad"><div class="section-heading reveal"><p class="eyebrow">THIS DAY, OUR HEARTS BECOME ONE</p><h2>Chúng mình</h2></div><div class="couple-grid"><article class="person reveal">${photo(w.photos.groom,'Ảnh chú rể','portrait')}<p class="script">Chú rể</p><h3>${esc(w.groom.name)}</h3></article><span class="couple-amp" aria-hidden="true">&</span><article class="person reveal">${photo(w.photos.bride,'Ảnh cô dâu','portrait')}<p class="script">Cô dâu</p><h3>${esc(w.bride.name)}</h3></article></div></section>
 <section class="schedule section-pad" id="lich-tiec"><div class="schedule-inner"><div class="timeline-wrap reveal"><p class="eyebrow">A DAY TO REMEMBER</p><h2>Ngày mình chung đôi</h2><div class="timeline">${w.timeline.map(item=>`<div class="timeline-item"><div class="timeline-icon">${icon(item.icon)}</div><div><time>${esc(item.time)}</time><h3>${esc(item.title)}</h3><p>${esc(item.note)}</p></div></div>`).join('')}</div></div><div class="calendar-card reveal"><p class="script">Save the date</p><h3>Tháng ${month} <span>/ ${year}</span></h3><div class="calendar-week">${['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calendar-days">${calendar}</div><p class="calendar-note">${icon('heart')} Một ngày đặc biệt. Một đời bên nhau.</p><button class="text-button" id="save-calendar">Lưu vào lịch của bạn</button></div></div></section>
 <section class="album-section section-pad" id="album"><div class="album-heading reveal"><div><p class="eyebrow">THE GOLDEN HOUR OF LOVE</p><h2>Những mùa yêu thương</h2></div><p>${esc(w.albumDescription)}</p></div><div class="album-grid">${w.photos.album.map((src,i)=>`<button class="album-item reveal album-item-${i+1}" data-photo="${i}" aria-label="Mở ảnh cưới ${i+1}">${photo(src,`Ảnh kỷ niệm ${String(i+1).padStart(2,'0')}`)}<span class="album-expand">${icon('expand')}</span></button>`).join('')}</div><p class="album-hint">Chạm vào ảnh để xem trọn khoảnh khắc</p></section>
-<section class="gift-section section-pad"><div class="gift-ornament" aria-hidden="true">${icon('gift')}</div><p class="eyebrow">A LITTLE LOVE</p><h2>Gửi quà mừng cưới</h2><p>Sự hiện diện của bạn là món quà quý giá nhất.<br>Nếu muốn gửi thêm yêu thương, bạn có thể gửi tới chúng mình tại đây.</p><button class="button button-solid" id="open-gift">${icon('gift')} Hộp mừng cưới</button></section>
+<section class="gift-section section-pad" id="mung-cuoi"><div class="gift-ornament" aria-hidden="true">${icon('gift')}</div><p class="eyebrow">A LITTLE LOVE</p><h2>Gửi quà mừng cưới</h2><p>Sự hiện diện của bạn là món quà quý giá nhất.<br>Nếu muốn gửi thêm yêu thương, bạn có thể gửi tới chúng mình tại đây.</p><div class="bank-grid">${bankCard('bride', 'Cô dâu')}${bankCard('groom', 'Chú rể')}</div></section>
 <section class="thank-you section-pad">${flourish}<p class="script">Thank you!</p><h2>Hẹn gặp bạn trong ngày vui</h2><p>Cảm ơn bạn đã luôn yêu thương và đồng hành cùng chúng mình.<br>Thật hạnh phúc khi có bạn ở bên trong khoảnh khắc đặc biệt này.</p><span class="thank-you-names">Hưng & Ngân</span><p class="closing-date">${dateLabel}</p></section>
 </main>
 <footer class="site-footer"><span>HƯNG & NGÂN</span><span>Một đời thương, bắt đầu từ đây.</span><a href="#home">Về đầu trang ↑</a></footer>
-<button class="music-button" id="music-toggle" aria-label="Bật nhạc" aria-pressed="false" title="Bật nhạc">${icon('music')}<span class="music-slash"></span></button><div id="music-player" hidden></div><div class="toast" role="status" id="toast"></div>
-<dialog id="gift-dialog" class="gift-dialog"><button class="dialog-close" data-close aria-label="Đóng hộp mừng cưới">${icon('close')}</button><p class="eyebrow">GỬI MỘT CHÚT YÊU THƯƠNG</p><h2>Hộp mừng cưới</h2><div class="gift-tabs" role="tablist" aria-label="Người nhận quà"><button role="tab" aria-selected="true" aria-controls="bank-panel" id="groom-tab" data-recipient="groom">Chú rể</button><button role="tab" aria-selected="false" aria-controls="bank-panel" id="bride-tab" data-recipient="bride" tabindex="-1">Cô dâu</button></div><div id="bank-panel" role="tabpanel" aria-labelledby="groom-tab"></div><p class="gift-thanks">Chúng mình trân trọng mọi yêu thương từ bạn.</p></dialog>
+<button class="music-button" id="music-toggle" aria-label="Bật tiếng nhạc" aria-pressed="false">${icon('music')}<span class="music-slash"></span></button><div id="music-player" aria-hidden="true" inert></div><div class="toast" role="status" id="toast"></div>
+
 <dialog id="photo-dialog" class="photo-dialog"><button class="dialog-close" data-close aria-label="Đóng ảnh">${icon('close')}</button><div id="photo-content"></div><div class="photo-controls"><button id="photo-prev" aria-label="Ảnh trước">←</button><span id="photo-counter"></span><button id="photo-next" aria-label="Ảnh tiếp theo">→</button></div></dialog>`;
 
 function updateCountdown() {
@@ -62,21 +79,6 @@ const observer = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIn
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 let toastTimeout;
 function toast(message) {const el=document.querySelector('#toast'); el.textContent=message;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),3500)}
-const giftDialog = document.querySelector('#gift-dialog');
-let recipient='groom';
-function renderBank() {
- const bank=w.gifts[recipient];
- const name=w[recipient].name;
- document.querySelectorAll('[data-recipient]').forEach(el=>{const selected=el.dataset.recipient===recipient;el.setAttribute('aria-selected',String(selected));el.tabIndex=selected?0:-1});
- const panel=document.querySelector('#bank-panel');panel.setAttribute('aria-labelledby',`${recipient}-tab`);
- panel.innerHTML=`<p class="bank-person">${esc(name)}</p>${bank.qrImage?`<img class="qr-image" src="${esc(bank.qrImage)}" alt="Mã QR nhận quà của ${esc(name)}">`:`<div class="qr-placeholder">${icon('gift')}<span>QR ngân hàng</span><small>xxx</small></div>`}<dl class="bank-details"><div><dt>Ngân hàng</dt><dd>${esc(bank.bank)}</dd></div><div><dt>Chủ tài khoản</dt><dd>${esc(bank.accountName)}</dd></div><div><dt>Số tài khoản</dt><dd>${esc(bank.accountNumber)}</dd></div></dl><button class="button button-outline copy-account" ${bank.accountNumber==='xxx'||!bank.accountNumber?'disabled':''}>Sao chép số tài khoản</button>${bank.accountNumber==='xxx'?'<p class="bank-pending">Thông tin ngân hàng sẽ được cập nhật sau.</p>':''}`;
- panel.querySelector('.copy-account').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bank.accountNumber);toast('Đã sao chép số tài khoản')}catch{toast('Bạn vui lòng chọn và sao chép số tài khoản.')}});
-}
-document.querySelector('#open-gift').addEventListener('click',()=>{renderBank();giftDialog.showModal()});
-document.querySelectorAll('[data-recipient]').forEach(el=>{
- el.addEventListener('click',()=>{recipient=el.dataset.recipient;renderBank()});
- el.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();recipient=e.key==='Home'?'groom':e.key==='End'?'bride':recipient==='groom'?'bride':'groom';renderBank();document.querySelector(`[data-recipient="${recipient}"]`).focus()}});
-});
 for(const dialog of document.querySelectorAll('dialog')){dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})}
 let photoIndex=0;
 const photoDialog=document.querySelector('#photo-dialog');
@@ -91,15 +93,5 @@ document.querySelector('#save-calendar').addEventListener('click',()=>{
  const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hung Ngan//Wedding//VI','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:hung-ngan-${year}${month}${day}@wedding`,`DTSTAMP:${stamp(new Date())}`,`DTSTART:${stamp(date)}`,`DTEND:${stamp(new Date(date.getTime()+3*3600000))}`,`SUMMARY:${icsText('Đám cưới Hưng & Ngân')}`,`LOCATION:${icsText(w.venue)}`,`DESCRIPTION:${icsText('Trân trọng kính mời bạn đến chung vui cùng chúng mình. '+w.mapUrl)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
  const url=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='hung-ngan-wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Đã tải lịch cưới về thiết bị của bạn');
 });
-let musicOn=false;
-function youtubeId(value){try{const u=new URL(value);const host=u.hostname.replace(/^www\./,'');if(host==='youtu.be')return u.pathname.slice(1).split('/')[0];if(host==='youtube.com'||host==='m.youtube.com')return u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([\w-]+)/)?.[1]}catch{}return null}
-document.querySelector('#music-toggle').addEventListener('click',()=>{
- const id=youtubeId(w.youtubeUrl);
- if(!id||! /^[\w-]{11}$/.test(id)){toast('Nhạc cưới sẽ được cập nhật sau.');return}
- musicOn=!musicOn;
- const btn=document.querySelector('#music-toggle');btn.setAttribute('aria-pressed',String(musicOn));btn.setAttribute('aria-label',musicOn?'Tắt nhạc':'Bật nhạc');btn.title=musicOn?'Tắt nhạc':'Bật nhạc';
- btn.classList.toggle('playing',musicOn);
- const player=document.querySelector('#music-player');player.hidden=!musicOn;
- player.innerHTML=musicOn?`<iframe title="Nhạc cưới từ YouTube" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&loop=1&playlist=${id}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:'';
- if(musicOn)toast('Đang mở nhạc cưới. Bạn có thể điều khiển trong trình phát YouTube.');
-});
+const disposeMusic = setupMusic(w.youtubeUrl, w.audioUrl, w.audioStart);
+if (import.meta.hot) import.meta.hot.dispose(disposeMusic);

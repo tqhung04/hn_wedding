@@ -11,18 +11,20 @@ npm run dev
 
 ## Sửa nội dung
 
-Tất cả thông tin nằm trong **`src/config.js`**:
+**Ảnh và nhạc:** điền vào các ô trống trong **`src/media.js`**. Mỗi ô đã có chú thích và ví dụ. Chép ảnh vào `public/images/`, rồi điền đường dẫn dạng `/images/anh-bia.jpg`. Để trống sẽ giữ khung ảnh trang trí. Link YouTube điền tại `youtubeUrl` trong cùng file.
+
+**Nội dung và ngân hàng:** sửa trong **`src/config.js`**:
 
 - `groom`, `bride`: tên cô dâu/chú rể và bố mẹ.
 - `date`: ngày cưới theo ISO 8601. Giữ `+07:00` cho giờ Việt Nam. Ngày hiển thị, lịch tháng, bộ đếm và file lịch tự động cập nhật.
 - `venue`, `mapUrl`: địa điểm và link Google Maps.
 - `timeline`: các mốc giờ phụ hiện là bản nháp (17:00, 17:15, 17:45). Cần chốt lại trước khi gửi thiệp.
 - `story`, `albumDescription`: nội dung mẫu viết theo phong cách trang tham khảo, chưa phải câu chuyện thực tế của hai bạn.
-- `photos`: đường dẫn ảnh. Để trống sẽ hiển thị khung ảnh trang trí.
-- `gifts.groom`, `gifts.bride`: ngân hàng, số tài khoản, tên chủ tài khoản và ảnh QR. Hiện để `xxx`. Nút sao chép bị vô hiệu hoá khi chưa có số tài khoản thật.
-- `youtubeUrl`: link YouTube (đang trống). Khách chủ động bật nhạc bằng nút góc dưới bên trái. Video phải cho phép nhúng và trình duyệt có thể chặn tự phát; trình phát YouTube vẫn hiển thị để khách bấm phát.
+- `gifts.groom`, `gifts.bride`: ngân hàng, số tài khoản, tên chủ tài khoản và ảnh QR. Hiện để `xxx`. Thông tin và QR hiển thị trực tiếp thành hai cột: cô dâu bên trái, chú rể bên phải; trên điện thoại cô dâu ở trên.
 
-Ví dụ thay ảnh và ngân hàng:
+Nhạc tự phát từ thời điểm trong link YouTube, không hiển thị video hoặc thông báo. Nút góc dưới bên trái bật/tắt tiếng mà không phát lại từ đầu. Nếu trình duyệt chặn âm thanh tự phát, trang thử lại khi khách chạm vào trang hoặc bấm nút nhạc. Video cần cho phép nhúng.
+
+Ví dụ phần `photos` trong `src/media.js`:
 
 ```js
 photos: {
@@ -32,6 +34,11 @@ photos: {
   bride: '/images/bride.jpg',
   album: ['/images/01.jpg', '/images/02.jpg', '/images/03.jpg'],
 },
+```
+
+Ví dụ phần `gifts` trong `src/config.js`:
+
+```js
 gifts: {
   groom: {
     bank: 'Tên ngân hàng',
