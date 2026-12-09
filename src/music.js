@@ -150,7 +150,7 @@ function setupAudio(url, start) {
     updateButton();
   }
   function retry(event) {
-    if (button.contains(event.target) || audio.muted || !audio.paused) return;
+    if (button.contains(event.target) || audio.muted || (audio.readyState >= 2 && !audio.paused)) return;
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
     play();
   }
@@ -160,15 +160,16 @@ function setupAudio(url, start) {
   const stateEvents = ['playing', 'pause', 'volumechange', 'error'];
   stateEvents.forEach(event => audio.addEventListener(event, updateButton));
   button.addEventListener('click', toggleMute);
-  document.addEventListener('click', retry);
-  document.addEventListener('keydown', retry);
+  // Match the reference invitation: start on the first touch, mouse press or wheel.
+  // Keep listening if an attempt is blocked or the file is still loading.
+  const gestureEvents = ['touchstart', 'mousedown', 'wheel', 'click', 'keydown'];
+  gestureEvents.forEach(event => document.addEventListener(event, retry, { passive: true }));
   updateButton();
   play();
   return () => {
     disposed = true;
     button.removeEventListener('click', toggleMute);
-    document.removeEventListener('click', retry);
-    document.removeEventListener('keydown', retry);
+    gestureEvents.forEach(event => document.removeEventListener(event, retry));
     audio.removeEventListener('loadedmetadata', seekToStart);
     audio.removeEventListener('ended', repeat);
     stateEvents.forEach(event => audio.removeEventListener(event, updateButton));
