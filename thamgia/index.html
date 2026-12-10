@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#65182b">
+  <title>Danh sách tham gia — Hưng & Ngân</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <main class="attendance-page">
+    <a class="attendance-home" href="/">Hưng & Ngân</a>
+    <section id="login-panel" class="attendance-login">
+      <p class="eyebrow">DÀNH CHO CÔ DÂU & CHÚ RỂ</p>
+      <h1>Danh sách tham gia</h1>
+      <p>Nhập mật khẩu để xem lời nhắn và xác nhận của khách mời.</p>
+      <form id="attendance-login-form">
+        <input type="password" name="password" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="off" required>
+        <button class="button button-solid" type="submit">Xem danh sách</button>
+      </form>
+    </section>
+    <section id="attendance-panel" hidden>
+      <div class="attendance-heading"><div><p class="eyebrow">HƯNG & NGÂN • 30.12.2026</p><h1>Danh sách tham gia</h1></div><div class="attendance-actions"><button id="refresh-attendance" class="button button-outline">Làm mới</button><button id="download-csv" class="button button-solid">Tải CSV</button><button id="lock-attendance" class="text-button">Khoá danh sách</button></div></div>
+      <p id="attendance-summary" class="attendance-summary"></p>
+      <div class="attendance-table-wrap"><table><caption class="sr-only">Lời nhắn và xác nhận của khách mời</caption><thead><tr id="attendance-columns"></tr></thead><tbody id="attendance-rows"></tbody></table></div>
+      <p id="attendance-empty" hidden>Chưa có khách mời gửi xác nhận.</p>
+    </section>
+    <p id="attendance-status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/src/attendance.js"></script>
+</body>
+</html>

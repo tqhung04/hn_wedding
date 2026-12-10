@@ -13,14 +13,12 @@ export const media = {
     groom: '/images/chu-re.JPG',     // Ảnh chú rể. Ví dụ: '/images/chu-re.jpg'
     bride: '/images/co-dau.JPG',     // Ảnh cô dâu. Ví dụ: '/images/co-dau.jpg'
 
-    // Album: điền từng ảnh; có thể thêm hoặc bớt dòng.
+    // Album Những mùa yêu thương: hiển thị 4 ảnh.
     album: [
-      '', // Ảnh 1. Ví dụ: '/images/album-01.jpg'
-      '', // Ảnh 2. Ví dụ: '/images/album-02.jpg'
-      '', // Ảnh 3. Ví dụ: '/images/album-03.jpg'
-      '', // Ảnh 4. Ví dụ: '/images/album-04.jpg'
-      '', // Ảnh 5. Ví dụ: '/images/album-05.jpg'
-      '', // Ảnh 6. Ví dụ: '/images/album-06.jpg'
+      '/images/anh-1.JPG',
+      '/images/anh-2.JPG',
+      '/images/anh-3.JPG',
+      '/images/anh-4.JPG',
     ],
   },
 
