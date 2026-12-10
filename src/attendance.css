@@ -1,0 +1,22 @@
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.attendance-page{max-width:1280px;margin:0 auto;padding:36px 32px 70px;overflow:visible}
+.attendance-home{font-family:var(--serif);color:var(--wine);font-style:italic;font-size:1.5rem}
+.attendance-page h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.2;color:var(--wine);margin:14px 0 20px}
+.attendance-page .eyebrow{font-size:.75rem}
+.attendance-login{max-width:500px;margin:80px auto 24px;padding:38px;border:1px solid var(--line);text-align:center}
+.attendance-login>p:not(.eyebrow){font-size:.9rem;color:var(--muted)}
+.attendance-login form{display:grid;gap:16px;margin-top:26px}
+.attendance-login input{font:inherit;font-size:1rem;min-width:0;width:100%;padding:15px;border:1px solid #c5a0ac;background:white;color:var(--ink)}
+.attendance-login input:focus{outline:2px solid var(--wine);outline-offset:2px}
+.attendance-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:50px}
+.attendance-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.attendance-summary{margin:14px 0 24px;font-size:.9rem}
+.attendance-table-wrap{overflow-x:auto;border:1px solid var(--line)}
+.attendance-page table{width:100%;border-collapse:collapse;min-width:850px;background:white;text-align:left}
+.attendance-page th{font-size:.875rem;background:var(--wine);color:white;font-weight:400;white-space:nowrap}
+.attendance-page th,.attendance-page td{padding:16px;vertical-align:top;border-bottom:1px solid var(--line)}
+.attendance-page td{font-size:.875rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px}
+.attendance-page tr:last-child td{border-bottom:0}
+#attendance-empty,#attendance-status{text-align:center;margin-top:24px;font-size:.875rem;color:var(--wine)}
+@media(max-width:700px){.attendance-page{padding:24px 20px 50px}.attendance-login{margin-top:45px;padding:28px 20px}.attendance-heading{display:block}.attendance-actions{margin:20px 0}.attendance-summary{font-size:.8rem;line-height:1.8}}
